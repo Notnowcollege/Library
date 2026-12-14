@@ -10,6 +10,10 @@ namespace Library
             Console.OutputEncoding = Encoding.UTF8;
             Console.InputEncoding = Encoding.UTF8;
 
+            const int Capacity = 100;
+            double[] fines = new double[Capacity];
+            int count = 0;
+
             bool running = true;
 
             while (running)
@@ -56,6 +60,34 @@ namespace Library
             Console.WriteLine("\nНатисніть будь-яку клавішу для повернення в меню...");
             Console.ReadKey(true);
             Console.Clear();
+        }
+
+        static void AddFine(double[] values, ref int count, double newValue, int capacity)
+        {
+            if (count >= capacity)
+            {
+                Console.WriteLine("Помилка: сховище заповнене (максимум 100 записів).");
+                return;
+            }
+            values[count] = newValue;
+            count++;
+        }
+
+        static void PrintFines(double[] values, int count)
+        {
+            if (count == 0)
+            {
+                Console.WriteLine("Список штрафів порожній.");
+                return;
+            }
+
+            Console.WriteLine($"| {"№",4} | {"Сума штрафу (грн)",18} |");
+            Console.WriteLine(new string('-', 27));
+            for (int i = 0; i < count; i++)
+            {
+                Console.WriteLine($"| {i + 1,4} | {values[i],18:F2} |");
+            }
+            Console.WriteLine(new string('-', 27));
         }
 
         // Пункт 1: Довідка 
