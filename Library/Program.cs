@@ -78,6 +78,44 @@ namespace Library
             Console.WriteLine("  7. bool   — чи видана зараз (так / ні)");
             Console.WriteLine("\nПідсумкова величина: кількість книг кожного жанру та книги, видані понад 14 днів.");
         }
+
+        static int ReadInt(string prompt, int min, int max)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                if (!int.TryParse(Console.ReadLine(), out int value))
+                {
+                    Console.WriteLine("Помилка: потрібно ввести ціле число.");
+                    continue;
+                }
+                if (value < min || value > max)
+                {
+                    Console.WriteLine($"Помилка: число має бути в межах від {min} до {max}.");
+                    continue;
+                }
+                return value;
+            }
+        }
+
+        static double ReadDouble(string prompt, double min, double max)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                if (!double.TryParse(Console.ReadLine(), out double value))
+                {
+                    Console.WriteLine("Помилка: потрібно ввести число (дробове через кому).");
+                    continue;
+                }
+                if (value < min || value > max)
+                {
+                    Console.WriteLine($"Помилка: число має бути в межах від {min} до {max}.");
+                    continue;
+                }
+                return value;
+            }
+        }
         // Пункт 2: таблиця штрафів 
         static void ShowFineTable()
         {
@@ -173,5 +211,6 @@ namespace Library
             // Загальний підсумок 
             Console.WriteLine($"{grandTotal,10}");
         }
+
     }
 }
