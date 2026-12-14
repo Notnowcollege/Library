@@ -32,7 +32,7 @@ namespace Library
                         break;
 
                     case "2":
-                        Console.WriteLine("Пункт 2: Поки не зроблено.");
+                        ShowFineTable();
                         Pause();
                         break;
 
@@ -78,6 +78,27 @@ namespace Library
             Console.WriteLine("  6. int    — кількість примірників");
             Console.WriteLine("  7. bool   — чи видана зараз (так / ні)");
             Console.WriteLine("\nПідсумкова величина: кількість книг кожного жанру та книги, видані понад 14 днів.");
+        }
+        // Пункт 2: таблиця штрафів 
+        static void ShowFineTable()
+        {
+            Console.WriteLine("Розрахунок штрафу за прострочення повернення");
+            Console.WriteLine("Формула: 10 грн (базовий збір) + 15 грн за кожен тиждень затримки\n");
+
+            int from = 1;   
+            double to = 8;     
+            double step = 1;  
+
+            // Шапка таблиці 
+            Console.WriteLine($"| {"№ Тижня",10} | {"Штраф (грн)",15} |");
+            Console.WriteLine(new string('-', 31));
+            // Значення таблиці
+            for (double weeks = from; weeks <= to + 1e-9; weeks += step)
+            {
+                double fine = 10.0 + weeks * 15.0;
+                Console.WriteLine($"| {weeks,10:F0} | {fine,15:F2} |");
+                Console.WriteLine(new string('-', 31));
+            }
         }
     }
 }
