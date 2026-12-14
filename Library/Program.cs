@@ -37,7 +37,7 @@ namespace Library
                         break;
 
                     case "3":
-                        Console.WriteLine("Пункт 3: Поки не зроблено.");
+                        ShowBooksIssuanceTable();
                         Pause();
                         break;
 
@@ -99,6 +99,80 @@ namespace Library
                 Console.WriteLine($"| {weeks,10:F0} | {fine,15:F2} |");
                 Console.WriteLine(new string('-', 31));
             }
+        }
+        // Пункт 3
+        static void ShowBooksIssuanceTable()
+        {
+            Console.WriteLine("Статистика видачі книг за жанрами та днями тижня");
+
+            // Рядки
+            Console.Write("Введіть кількість жанрів: ");
+            if (!int.TryParse(Console.ReadLine(), out int rows) || rows <= 0)
+            {
+                Console.WriteLine("Помилка: кількість жанрів має бути цілим числом більшим за 0.");
+                return;
+            }
+
+            // Колоди
+            Console.Write("Введіть кількість днів: ");
+            if (!int.TryParse(Console.ReadLine(), out int cols) || cols <= 0)
+            {
+                Console.WriteLine("Помилка: кількість днів має бути цілим числом більшим за 0.");
+                return;
+            }
+
+            Console.WriteLine();
+
+            // Виведення шапки таблиці
+            Console.Write($"{"",10}");
+            for (int col = 1; col <= cols; col++)
+            {
+                Console.Write($"{$"День {col}",9}");
+            }
+            Console.WriteLine($"{"Разом",10}");
+
+            Console.WriteLine(new string('-', 10 + cols * 9 + 10));
+
+            // Основна частина таблиці
+            for (int row = 1; row <= rows; row++)
+            {
+                Console.Write($"{$"Жанр {row}",-10}"); 
+                int rowSum = 0; 
+
+                for (int col = 1; col <= cols; col++)
+                {
+                    int booksIssued = row * 2 + col;
+                    rowSum += booksIssued;
+
+                    Console.Write($"{booksIssued,9}");
+                }
+
+                // Підсумок: сума кожного жанра за всі вказані дні
+                Console.WriteLine($"{rowSum,10}");
+            }
+
+            // Розділювальна лінія перед підсумками
+            Console.WriteLine(new string('-', 10 + cols * 9 + 10));
+
+            // Сума всіх жанрів за день
+            Console.Write($"{"Разом",-10}");
+            int grandTotal = 0;
+
+            for (int col = 1; col <= cols; col++)
+            {
+                int colSum = 0;
+                for (int row = 1; row <= rows; row++)
+                {
+                    int booksIssued = row * 2 + col;
+                    colSum += booksIssued;
+                }
+
+                grandTotal += colSum;
+                Console.Write($"{colSum,9}");
+            }
+
+            // Загальний підсумок 
+            Console.WriteLine($"{grandTotal,10}");
         }
     }
 }
