@@ -14,37 +14,20 @@ namespace Library
 
             while (running)
             {
-                Console.WriteLine("Бібліотека");
-                Console.WriteLine("1 — довідка про програму");
-                Console.WriteLine("2 — розрахунок штрафу за прострочення (табулювання)");
-                Console.WriteLine("3 — статистика видачі книг за жанрами та днями (таблиця)");
-                Console.WriteLine("0 — вихід");
-                Console.Write("\nВаш вибір: ");
+                ShowMenu();
 
                 string choice = Console.ReadLine();
                 Console.WriteLine();
 
                 switch (choice)
                 {
-                    case "1":
-                        ShowAbout();
-                        Pause();
-                        break;
+                    case "1": ShowAbout();Pause();break;
 
-                    case "2":
-                        ShowFineTable();
-                        Pause();
-                        break;
+                    case "2":ShowFineTable();Pause();break;
 
-                    case "3":
-                        ShowBooksIssuanceTable();
-                        Pause();
-                        break;
+                    case "3":ShowBooksIssuanceTable();Pause();break;
 
-                    case "0":
-                        running = false;
-                        Console.WriteLine("Роботу завершено. До побачення!");
-                        break;
+                    case "0":running = false;Console.WriteLine("Роботу завершено. До побачення!");break;
 
                     default:
                         Console.WriteLine("Помилка: немає такого пункту меню. Спробуйте ще раз.");
@@ -54,6 +37,22 @@ namespace Library
             }
         }
 
+        static void ShowMenu()
+        {
+            Console.WriteLine("Бібліотека");
+            Console.WriteLine("1 — довідка про програму");
+            Console.WriteLine("2 — розрахунок штрафу за прострочення (табулювання)");
+            Console.WriteLine("3 — статистика видачі книг за жанрами та днями (таблиця)");
+            Console.WriteLine("0 — вихід");
+            Console.Write("\nВаш вибір: ");
+
+        }
+
+        // Метод тільки рахує і повертає значення 
+        static double CalculateFine(double weeks)
+        {
+            return 10.0 + weeks * 15.0;
+        }
         // Пауза та очищення екрана після виконання дії
         static void Pause()
         {
@@ -95,7 +94,7 @@ namespace Library
             // Значення таблиці
             for (double weeks = from; weeks <= to + 1e-9; weeks += step)
             {
-                double fine = 10.0 + weeks * 15.0;
+                double fine = CalculateFine(weeks);
                 Console.WriteLine($"| {weeks,10:F0} | {fine,15:F2} |");
                 Console.WriteLine(new string('-', 31));
             }
@@ -113,7 +112,7 @@ namespace Library
                 return;
             }
 
-            // Колоди
+            // Стовпці
             Console.Write("Введіть кількість днів: ");
             if (!int.TryParse(Console.ReadLine(), out int cols) || cols <= 0)
             {
