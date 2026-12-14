@@ -31,6 +31,60 @@ namespace Library
 
                     case "3": RunBooksIssuanceTable();Pause();break;
 
+                    case "4":
+                        double newFine = ReadDouble("Введіть суму штрафу (від 1 до 5000 грн): ", 1.0, 5000.0);
+                        AddFine(fines, ref count, newFine, Capacity);
+                        Console.WriteLine($"Запис додано. Поточна кількість записів: {count}");
+                        Pause();
+                        break;
+
+                    case "5":
+                        PrintFines(fines, count);
+                        Pause();
+                        break;
+
+                    case "6":
+                        if (count == 0)
+                        {
+                            Console.WriteLine("Список порожній, видаляти нічого.");
+                        }
+                        else
+                        {
+                            PrintFines(fines, count);
+                            int num = ReadInt($"Введіть номер запису для видалення (1..{count}): ", 1, count);
+                            RemoveAt(fines, ref count, num - 1);
+                        }
+                        Pause();
+                        break;
+
+                    case "7":
+                        FindMaxFine(fines, count, out double maxFine, out int maxIdx);
+                        if (maxIdx == -1)
+                            Console.WriteLine("Список штрафів порожній — статистику обчислити неможливо.");
+                        else
+                            Console.WriteLine($"Найбільший штраф: {maxFine:F2} грн (запис №{maxIdx + 1}).");
+                        Pause();
+                        break;
+
+                    case "8":
+                        int testVal = 50;
+                        Console.WriteLine($"До виклику TryChangeValue: testVal = {testVal}");
+                        TryChangeValue(testVal);
+                        Console.WriteLine($"Після виклику TryChangeValue (без ref): testVal = {testVal}");
+
+                        if (count > 0)
+                        {
+                            Console.WriteLine($"\nДо виклику ChangeFirstElement: fines[0] = {fines[0]:F2}");
+                            ChangeFirstElement(fines, count);
+                            Console.WriteLine($"Після виклику ChangeFirstElement: fines[0] = {fines[0]:F2}");
+                        }
+                        else
+                        {
+                            Console.WriteLine("\nСпочатку додайте хоча б один штраф (пункт 4), щоб перевірити зміну масиву.");
+                        }
+                        Pause();
+                        break;
+
                     case "0":running = false;Console.WriteLine("Роботу завершено. До побачення!");break;
 
                     default: Console.WriteLine("Помилка: немає такого пункту меню. Спробуйте ще раз.");Pause();break;
@@ -38,15 +92,19 @@ namespace Library
             }
         }
 
-        static void ShowMenu() 
+        static void ShowMenu()
         {
             Console.WriteLine("Бібліотека");
             Console.WriteLine("1 — довідка про програму");
             Console.WriteLine("2 — розрахунок штрафу за прострочення (табулювання)");
             Console.WriteLine("3 — статистика видачі книг за жанрами та днями (таблиця)");
+            Console.WriteLine("4 — додати штраф читача (робота з масивом)");
+            Console.WriteLine("5 — показати всі нараховані штрафи");
+            Console.WriteLine("6 — видалити штраф за номером");
+            Console.WriteLine("7 — статистика штрафів (найбільший штраф)");
+            Console.WriteLine("8 — дослід: передавання за значенням і за посиланням");
             Console.WriteLine("0 — вихід");
             Console.Write("\nВаш вибір: ");
-
         }
 
         // Метод тільки рахує і повертає значення 
@@ -88,6 +146,61 @@ namespace Library
                 Console.WriteLine($"| {i + 1,4} | {values[i],18:F2} |");
             }
             Console.WriteLine(new string('-', 27));
+        }
+
+        static void FindMaxFine(double[] values, int count, out double maxVal, out int maxIndex)
+        {
+            if (count <= 0)
+            {
+                maxVal = 0;
+                maxIndex = -1;
+                return;
+            }
+
+            maxVal = values[0];
+            maxIndex = 0;
+
+            for (int i = 1; i < count; i++)
+            {
+                if (values[i] > maxVal)
+                {
+                    maxVal = values[i];
+                    maxIndex = i;
+                }
+            }
+        }
+
+        // Значимий тип передається копією
+        static void TryChangeValue(int number)
+        {
+            number = 999;
+        }
+
+        // Масив передається посиланням
+        static void ChangeFirstElement(double[] values, int count)
+        {
+            if (count > 0)
+            {
+                values[0] = 999.0;
+            }
+        }
+
+        static void RemoveAt(double[] values, ref int count, int index)
+        {
+            if (index < 0 || index >= count)
+            {
+                Console.WriteLine("Помилка: елемента з таким номером не існує.");
+                return;
+            }
+
+            for (int i = index; i < count - 1; i++)
+            {
+                values[i] = values[i + 1];
+            }
+
+            count--;
+            values[count] = 0; // очищуємо звільнену комірку в кінці
+            Console.WriteLine($"Запис №{index + 1} успішно видалено.");
         }
 
         // Пункт 1: Довідка 
