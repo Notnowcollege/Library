@@ -23,21 +23,18 @@ namespace Library
                 {
                     case "1": ShowAbout();Pause();break;
 
-                    case "2":ShowFineTable();Pause();break;
+                    case "2":RunFineTabulation();Pause();break;
 
-                    case "3":ShowBooksIssuanceTable();Pause();break;
+                    case "3": RunBooksIssuanceTable();Pause();break;
 
                     case "0":running = false;Console.WriteLine("Роботу завершено. До побачення!");break;
 
-                    default:
-                        Console.WriteLine("Помилка: немає такого пункту меню. Спробуйте ще раз.");
-                        Pause();
-                        break;
+                    default: Console.WriteLine("Помилка: немає такого пункту меню. Спробуйте ще раз.");Pause();break;
                 }
             }
         }
 
-        static void ShowMenu()
+        static void ShowMenu() 
         {
             Console.WriteLine("Бібліотека");
             Console.WriteLine("1 — довідка про програму");
@@ -116,82 +113,66 @@ namespace Library
                 return value;
             }
         }
-        // Пункт 2: таблиця штрафів 
-        static void ShowFineTable()
+        // Зчитує параметри і викликає побудову таблиці
+        static void RunFineTabulation()
         {
             Console.WriteLine("Розрахунок штрафу за прострочення повернення");
-            Console.WriteLine("Формула: 10 грн (базовий збір) + 15 грн за кожен тиждень затримки\n");
+            double from = ReadDouble("Введіть початковий термін (тижнів, від 0,1 до 50): ", 0.1, 50.0);
+            double to = ReadDouble($"Введіть кінцевий термін (від {from} до 100): ", from, 100.0);
+            double step = ReadDouble("Введіть крок (від 0,1 до 10): ", 0.1, 10.0);
+            Console.WriteLine();
 
-            int from = 1;   
-            double to = 8;     
-            double step = 1;  
+            ShowFineTable(from, to, step);
+        }
 
-            // Шапка таблиці 
-            Console.WriteLine($"| {"№ Тижня",10} | {"Штраф (грн)",15} |");
+        // Метод табулювання з трьома параметрами
+        static void ShowFineTable(double from, double to, double step)
+        {
+            Console.WriteLine($"| {"Тижні",10} | {"Штраф (грн)",15} |");
             Console.WriteLine(new string('-', 31));
-            // Значення таблиці
+
             for (double weeks = from; weeks <= to + 1e-9; weeks += step)
             {
                 double fine = CalculateFine(weeks);
-                Console.WriteLine($"| {weeks,10:F0} | {fine,15:F2} |");
-                Console.WriteLine(new string('-', 31));
+                Console.WriteLine($"| {weeks,10:F2} | {fine,15:F2} |");
             }
+            Console.WriteLine(new string('-', 31));
         }
-        // Пункт 3
-        static void ShowBooksIssuanceTable()
+       static void RunBooksIssuanceTable()
         {
-            Console.WriteLine("Статистика видачі книг за жанрами та днями тижня");
-
-            // Рядки
-            Console.Write("Введіть кількість жанрів: ");
-            if (!int.TryParse(Console.ReadLine(), out int rows) || rows <= 0)
-            {
-                Console.WriteLine("Помилка: кількість жанрів має бути цілим числом більшим за 0.");
-                return;
-            }
-
-            // Стовпці
-            Console.Write("Введіть кількість днів: ");
-            if (!int.TryParse(Console.ReadLine(), out int cols) || cols <= 0)
-            {
-                Console.WriteLine("Помилка: кількість днів має бути цілим числом більшим за 0.");
-                return;
-            }
-
+            Console.WriteLine("=== Статистика видачі книг за жанрами та днями тижня ===");
+            int rows = ReadInt("Введіть кількість жанрів (1..20): ", 1, 20);
+            int cols = ReadInt("Введіть кількість днів (1..14): ", 1, 14);
             Console.WriteLine();
 
-            // Виведення шапки таблиці
+            ShowBooksIssuanceTable(rows, cols);
+        }
+
+        static void ShowBooksIssuanceTable(int rows, int cols)
+        {
             Console.Write($"{"",10}");
             for (int col = 1; col <= cols; col++)
             {
                 Console.Write($"{$"День {col}",9}");
             }
             Console.WriteLine($"{"Разом",10}");
-
             Console.WriteLine(new string('-', 10 + cols * 9 + 10));
 
-            // Основна частина таблиці
             for (int row = 1; row <= rows; row++)
             {
-                Console.Write($"{$"Жанр {row}",-10}"); 
-                int rowSum = 0; 
+                Console.Write($"{$"Жанр {row}",-10}");
+                int rowSum = 0;
 
                 for (int col = 1; col <= cols; col++)
                 {
                     int booksIssued = row * 2 + col;
                     rowSum += booksIssued;
-
                     Console.Write($"{booksIssued,9}");
                 }
-
-                // Підсумок: сума кожного жанра за всі вказані дні
                 Console.WriteLine($"{rowSum,10}");
             }
 
-            // Розділювальна лінія перед підсумками
             Console.WriteLine(new string('-', 10 + cols * 9 + 10));
-
-            // Сума всіх жанрів за день
             Console.Write($"{"Разом",-10}");
             int grandTotal = 0;
 
@@ -200,15 +181,11 @@ namespace Library
                 int colSum = 0;
                 for (int row = 1; row <= rows; row++)
                 {
-                    int booksIssued = row * 2 + col;
-                    colSum += booksIssued;
+                    colSum += row * 2 + col;
                 }
-
                 grandTotal += colSum;
                 Console.Write($"{colSum,9}");
             }
-
-            // Загальний підсумок 
             Console.WriteLine($"{grandTotal,10}");
         }
 
