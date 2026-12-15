@@ -148,6 +148,64 @@ namespace Library
             Console.WriteLine(new string('-', 27));
         }
 
+        static string ReadNonEmptyString(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = (Console.ReadLine() ?? "").Trim();
+                if (input.Length >= 2)
+                {
+                    return input;
+                }
+                Console.WriteLine("Помилка: рядок не може бути порожнім (мінімум 2 символи).");
+            }
+        }
+
+        static bool ReadBool(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = (Console.ReadLine() ?? "").Trim().ToLower();
+                if (input == "так") return true;
+                if (input == "ні") return false;
+                Console.WriteLine("Помилка: введіть «так» або «ні».");
+            }
+        }
+
+        static void AddBook(
+    int[] ids, string[] titles, string[] authors, int[] years,
+    int[] genreIds, int[] copies, bool[] isIssued,
+    ref int count, ref int nextId, int capacity)
+        {
+            if (count >= capacity)
+            {
+                Console.WriteLine("Помилка: сховище заповнене (максимум 100 книг).");
+                return;
+            }
+
+            Console.WriteLine("=== Додавання нової книги ===");
+            string title = ReadNonEmptyString("Назва книги: ");
+            string author = ReadNonEmptyString("Автор: ");
+            int year = ReadInt($"Рік видання (1900..{DateTime.Now.Year}): ", 1900, DateTime.Now.Year);
+            int genreId = ReadInt("Код жанру (1 — пригоди, 2 — роман, 3 — драма, 4 — поезія, 5 — фантастика): ", 1, 5);
+            int copyCount = ReadInt("Кількість примірників (0..1000): ", 0, 1000);
+            bool issued = ReadBool("Чи видана зараз (так/ні): ");
+
+            ids[count] = nextId;
+            titles[count] = title;
+            authors[count] = author;
+            years[count] = year;
+            genreIds[count] = genreId;
+            copies[count] = copyCount;
+            isIssued[count] = issued;
+
+            count++;
+            nextId++;
+
+            Console.WriteLine($"\nУспішно додано книгу №{ids[count - 1]} («{title}»).");
+        }
         static void FindMaxFine(double[] values, int count, out double maxVal, out int maxIndex)
         {
             if (count <= 0)
