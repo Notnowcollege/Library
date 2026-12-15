@@ -206,6 +206,39 @@ namespace Library
 
             Console.WriteLine($"\nУспішно додано книгу №{ids[count - 1]} («{title}»).");
         }
+
+        static void SeedBooks(
+    int[] ids, string[] titles, string[] authors, int[] years,
+    int[] genreIds, int[] copies, bool[] isIssued,
+    ref int count, ref int nextId, int capacity)
+        {
+            string[] sampleTitles = { "Тигролови", "Місто", "Лісова пісня", "Кобзар", "Захар Беркут", "Тіні забутих предків" };
+            string[] sampleAuthors = { "Багряний І.", "Підмогильний В.", "Українка Л.", "Шевченко Т.", "Франко І.", "Коцюбинський М." };
+            int[] sampleYears = { 1944, 1928, 1911, 1907, 1918, 1911 };
+            int[] sampleGenres = { 1, 2, 3, 4, 1, 2 };
+            int[] sampleCopies = { 3, 2, 5, 10, 4, 6 };
+            bool[] sampleIssued = { true, false, true, false, true, false };
+
+            int added = 0;
+            for (int i = 0; i < sampleTitles.Length; i++)
+            {
+                if (count >= capacity) break;
+
+                ids[count] = nextId;
+                titles[count] = sampleTitles[i];
+                authors[count] = sampleAuthors[i];
+                years[count] = sampleYears[i];
+                genreIds[count] = sampleGenres[i];
+                copies[count] = sampleCopies[i];
+                isIssued[count] = sampleIssued[i];
+
+                count++;
+                nextId++;
+                added++;
+            }
+
+            Console.WriteLine($"Додано тестових записів: {added}. Усього в бібліотеці: {count}.");
+        }
         static void FindMaxFine(double[] values, int count, out double maxVal, out int maxIndex)
         {
             if (count <= 0)
